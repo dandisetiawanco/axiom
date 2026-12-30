@@ -1,0 +1,172 @@
+/* AXIOM Liquid Glass Rendering System
+   10 distinct semantic optical roles with layered transmission, blur, saturation,
+   directional edge illumination, inner reflection, pointer-aware specular sheen,
+   controlled Aqua/Electric Blue chromatic rim, depth shadow, and safe fallbacks.
+   Zero nested backdrop-filter stacks to protect Intel 8 GB integrated GPUs. */
+
+.glass-reactive {
+  --gx: 50%;
+  --gy: 0%;
+  position: relative;
+}
+
+/* 1. Navigation Glass: floating spatial left rail */
+.glass-nav {
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.88) 0%, rgba(248, 250, 252, 0.78) 65%, rgba(234, 243, 255, 0.72) 100%);
+  -webkit-backdrop-filter: blur(18px) saturate(168%);
+  backdrop-filter: blur(18px) saturate(168%);
+  border-right: 1px solid rgba(203, 213, 225, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset -1px 0 0 rgba(0, 122, 255, 0.08),
+    4px 0 24px rgba(16, 24, 40, 0.05);
+}
+
+/* 2. Floating Dock Glass: mobile bottom nav & quick action dock */
+.glass-dock {
+  background:
+    radial-gradient(240px circle at var(--gx, 50%) var(--gy, 0%), rgba(217, 247, 255, 0.42), transparent 62%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(248, 250, 252, 0.80) 100%);
+  -webkit-backdrop-filter: blur(20px) saturate(175%);
+  backdrop-filter: blur(20px) saturate(175%);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  outline: 1px solid rgba(8, 102, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(0, 122, 255, 0.08),
+    0 12px 32px rgba(16, 24, 40, 0.12),
+    0 2px 6px rgba(8, 102, 255, 0.08);
+}
+
+/* 3. Command Palette Glass: elevated optical command lens (Cmd/Ctrl+K) */
+.glass-palette {
+  background:
+    radial-gradient(420px circle at var(--gx, 50%) var(--gy, 0%), rgba(217, 247, 255, 0.34), transparent 58%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(248, 250, 252, 0.86) 100%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 0 0 1px rgba(8, 102, 255, 0.16),
+    0 24px 60px rgba(16, 24, 40, 0.18),
+    0 6px 18px rgba(8, 102, 255, 0.09);
+}
+
+/* 4. Inspector Glass: contextual side panel */
+.glass-inspector {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(248, 250, 252, 0.82) 100%);
+  -webkit-backdrop-filter: blur(16px) saturate(158%);
+  backdrop-filter: blur(16px) saturate(158%);
+  border-left: 1px solid rgba(203, 213, 225, 0.78);
+  box-shadow:
+    inset 1px 0 0 rgba(255, 255, 255, 0.9),
+    -6px 0 24px rgba(16, 24, 40, 0.05);
+}
+
+/* 5. Modal Glass: confirmation, registration, and approval dialogs */
+.glass-modal {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 250, 252, 0.91) 100%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  backdrop-filter: blur(20px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 0 0 1px rgba(8, 102, 255, 0.15),
+    0 22px 54px rgba(16, 24, 40, 0.18);
+}
+
+/* 6. Context Menu Glass */
+.glass-menu {
+  background: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(16px) saturate(165%);
+  backdrop-filter: blur(16px) saturate(165%);
+  border: 1px solid rgba(203, 213, 225, 0.8);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 12px 28px rgba(16, 24, 40, 0.12);
+}
+
+/* 7. Toolbar Glass: top multi-tab & workspace bar */
+.glass-toolbar {
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.86) 0%, rgba(248, 250, 252, 0.80) 55%, rgba(234, 243, 255, 0.68) 100%);
+  -webkit-backdrop-filter: blur(14px) saturate(155%);
+  backdrop-filter: blur(14px) saturate(155%);
+  border-bottom: 1px solid rgba(203, 213, 225, 0.72);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* 8. Notification Glass: status toast banner */
+.glass-toast {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(234, 243, 255, 0.86) 100%);
+  -webkit-backdrop-filter: blur(16px) saturate(165%);
+  backdrop-filter: blur(16px) saturate(165%);
+  border: 1px solid rgba(8, 102, 255, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 10px 26px rgba(16, 24, 40, 0.12);
+}
+
+/* 9. Selection Glass: active rail destination & tab lens (5.88:1 text contrast with #0054D1) */
+.glass-selection {
+  background: linear-gradient(180deg, rgba(234, 243, 255, 0.96) 0%, rgba(217, 247, 255, 0.52) 100%);
+  color: var(--accent-deep);
+  border: 1px solid rgba(8, 102, 255, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 2px 8px rgba(8, 102, 255, 0.10);
+}
+
+/* 10. Spatial Canvas Glass: interactive topology & workflow viewport frame */
+.glass-canvas {
+  background:
+    radial-gradient(640px 280px at var(--gx, 20%) var(--gy, 10%), rgba(217, 247, 255, 0.30), transparent 65%),
+    linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+  border: 1px solid var(--border-subtle);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 4px 16px rgba(16, 24, 40, 0.04);
+}
+
+/* Solid reading surface for code, SQL, diffs, and dense tables */
+.reading-surface {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+/* Mandatory Fallbacks for Older Browsers & Accessibility Preferences */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-nav,
+  .glass-dock,
+  .glass-palette,
+  .glass-inspector,
+  .glass-modal,
+  .glass-menu,
+  .glass-toolbar,
+  .glass-toast {
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass-nav,
+  .glass-dock,
+  .glass-palette,
+  .glass-inspector,
+  .glass-modal,
+  .glass-menu,
+  .glass-toolbar,
+  .glass-toast {
+    background: #FFFFFF !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border-color: var(--border-strong) !important;
+  }
+}

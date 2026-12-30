@@ -1,0 +1,53 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+secrets/
+
+# Local Private Data & Databases
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+backups/
+
+# Build Artifacts & Caches
+bin/
+dist/
+build/
+backend/bin/
+backend/internal/platform/static/dist/
+frontend/dist/
+frontend/target/
+engines/rust-core/target/
+target/
+coverage/
+*.out
+*.prof
+*.test
+
+# Node / Playwright QA Artifacts (if used)
+node_modules/
+test-results/
+playwright-report/
+tests/qa-screenshots/
+
+# Logs & Temp Files
+*.log
+logs/
+tmp/
+.tmp/
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo

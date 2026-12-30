@@ -1,0 +1,79 @@
+/* AXIOM Motion System — Compositor-only (transform & opacity)
+   Calibrated timings: micro 130ms, standard 220ms, spatial 320ms.
+   Zero endless decorative loops. Full prefers-reduced-motion guard. */
+
+@media (prefers-reduced-motion: no-preference) {
+  .view-enter {
+    animation: axiomViewEnter var(--dur-std) var(--ease-spring) both;
+  }
+
+  .overlay-enter {
+    animation: axiomOverlayEnter var(--dur-spatial) var(--ease-spring) both;
+  }
+
+  .toast-enter {
+    animation: axiomToastEnter var(--dur-std) var(--ease-spring) both;
+  }
+
+  .btn,
+  .nav-item,
+  .tab-chip,
+  .dock-btn {
+    transition:
+      transform var(--dur-micro) var(--ease-out),
+      background-color var(--dur-micro) var(--ease-out),
+      border-color var(--dur-micro) var(--ease-out),
+      box-shadow var(--dur-micro) var(--ease-out),
+      color var(--dur-micro) var(--ease-out);
+  }
+
+  .btn:active:not(:disabled),
+  .dock-btn:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  .topo-node {
+    transition: transform var(--dur-micro) var(--ease-spring), opacity var(--dur-micro) var(--ease-out);
+  }
+}
+
+@keyframes axiomViewEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes axiomOverlayEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes axiomToastEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

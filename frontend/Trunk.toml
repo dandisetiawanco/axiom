@@ -1,0 +1,9 @@
+[build]
+target = "index.html"
+release = true
+dist = "../backend/internal/platform/static/dist"
+public_url = "/"
+filehash = true
+
+[watch]
+ignore = ["../backend", "../data", "../backups"]
