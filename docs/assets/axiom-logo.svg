@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 80" width="380" height="80" role="img" aria-label="AXIOM Engineering Intelligence Studio Logo">
+  <defs>
+    <linearGradient id="ax-card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EAF3FF"/>
+    </linearGradient>
+    <linearGradient id="ax-blue" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#0866FF"/>
+      <stop offset="100%" stop-color="#0054D1"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="8" width="64" height="64" rx="16" fill="url(#ax-card)" stroke="#BFDBFE" stroke-width="2"/>
+  <path d="M36 19 L54 55 L46 55 L36 35 L26 55 L18 55 Z" fill="url(#ax-blue)"/>
+  <path d="M36 19 L45 37 L36 32 L27 37 Z" fill="#D9F7FF" opacity="0.86"/>
+  <path d="M27.5 46.5 L44.5 46.5 L47 51.5 L25 51.5 Z" fill="#0054D1"/>
+  <circle cx="36" cy="31.5" r="3" fill="#FFFFFF"/>
+  <text x="84" y="42" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif" font-size="30" font-weight="750" letter-spacing="-0.8" fill="#101828">AXIOM</text>
+  <text x="85" y="62" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif" font-size="13" font-weight="500" fill="#475569">Engineering Intelligence Studio · Ngoprek Digital</text>
+</svg>
